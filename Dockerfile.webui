@@ -9,17 +9,17 @@ RUN apt-get update && \
       "arm64") ARCH_SUFFIX="aarch64" ;; \
       *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
-    wget -P /tmp/ https://github.com/fireph/TwitchDropsMiner/releases/download/dev-build/Twitch.Drops.Miner.Linux.glibc.PyInstaller-nicegui-${ARCH_SUFFIX}.zip && \
+    wget -P /tmp/ https://github.com/anopem/TwitchDropsMiner/releases/download/dev-build/Twitch.Drops.Miner.Linux.glibc.PyInstaller-nicegui-${ARCH_SUFFIX}.zip && \
     unzip -p /tmp/Twitch.Drops.Miner.Linux.glibc.PyInstaller-nicegui-${ARCH_SUFFIX}.zip "Twitch Drops Miner/Twitch Drops Miner (by DevilXD)" >/TwitchDropsMiner && \
     chmod +x /TwitchDropsMiner
 
 # Final image
 FROM debian:bookworm-slim
 
-LABEL org.opencontainers.image.authors="fireph" \
+LABEL org.opencontainers.image.authors="anopem" \
       org.opencontainers.image.title="Twitch Drops Miner (WebUI)" \
       org.opencontainers.image.description="A Dockerized miner for Twitch Drops featuring the NiceGUI web interface" \
-      org.opencontainers.image.source="https://github.com/fireph/docker-twitch-drops-miner" \
+      org.opencontainers.image.source="https://github.com/anopem/docker-twitch-drops-miner" \
       autoheal=true
 
 # Environment
